@@ -18,7 +18,7 @@ Button::Button(uint8_t pin, String bType) :
  */
 void Button::begin() {
     pinMode(_pin, INPUT);
-    Serial.printf("[%s Button] Setup Complete", _type.c_str());
+    Serial.printf("[%s Button] Setup Complete\n", _type.c_str());
 }
 
 /**

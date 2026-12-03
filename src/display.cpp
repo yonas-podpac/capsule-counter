@@ -1,26 +1,24 @@
 #include "display.h"
 
 /**
- * Dislay Constructor
+ * Display Constructor
  * 
- * Sets up the U8G2 library using the predefined pins from
- * the display header file.
+ * Function used to initialise the display variables.
  */
-Display::Display() : u8g2(U8G2_R0, CLOCK_PIN, DATA_PIN, CS_PIN) {}
+Display::Display() : drawer(), redraw(true) {}
 
-/**
+/** 
  * Display Begin Function
  * 
- * Used in main.cpp's setup function, this function is used
- * for initialising the U8G2 object.
+ * Function used to initialise the display.
  */
-void Display::begin() { u8g2.begin(); }
+void Display::begin() {
+    drawer.begin();
+}
 
-/**
- * Display Get Function
- * 
- * Used for retrieving a reference to the U8G2 object.
- * 
- * @return U8G2 reference
- */
-U8G2_ST7920_128X64_F_SW_SPI& Display::get() { return u8g2; }
+void Display::update() {
+    if (redraw) {
+        drawer.drawLogo();
+        redraw = false;
+    }
+}

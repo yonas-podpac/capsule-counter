@@ -16,7 +16,13 @@ Controller::Controller() :
  * 
  * Function used to setup the associated sensors and motor.
  */
-void Controller::begin() {}
+void Controller::begin() { 
+    startButton.begin();
+    stopButton.begin();
+    resetButton.begin();
+    selectButton.begin();
+    Serial.println("[Controller] Setup Complete");
+}
 
 /**
  * Controller Update Function
