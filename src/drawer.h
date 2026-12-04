@@ -1,8 +1,8 @@
 #include "config.h"
 
-#define CLOCK_PIN 18    // U8G2 Clock Pin
+#define CLOCK_PIN 21    // U8G2 Clock Pin
 #define DATA_PIN 19     // U8G2 Data Pin
-#define CS_PIN 21       // U8G2 Chip Select Pin
+#define CS_PIN 18       // U8G2 Chip Select Pin
 
 // Bitmap of Podpac Logo
 const unsigned char epd_bitmap_podpac_logo [] PROGMEM = {

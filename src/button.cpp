@@ -25,6 +25,8 @@ void Button::begin() {
  * Button Update Function
  * 
  * Function used to distinguish a press from a long press.
+ * 
+ * @return button state
  */
 ButtonState Button::update() {
     // Check if button has been released

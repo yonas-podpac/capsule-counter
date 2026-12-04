@@ -8,7 +8,10 @@ Encoder e;
  * 
  * Function used to initialise the Menu variables.
  */
-Menu::Menu() : display(d), knob(e) {}
+Menu::Menu() : 
+    display(d),
+    knob(e),
+    selectButton(SELECT_BUTTON_PIN, "Select") {}
 
 /**
  * Menu Begin Function
@@ -21,6 +24,7 @@ void Menu::begin() {
         Serial.println("[Menu] Failed to initialise knob");
         return;
     }
+    selectButton.begin();
     Serial.println("[Menu] Setup Complete");
 }
 
@@ -35,5 +39,8 @@ void Menu::update() {
     if (knobPos != 0) {
         Serial.printf("[Menu] Knob Position: %ld\n", (long)knobPos);
     }
+
+    // // Check Select Button
+    // ButtonState selectState = selectButton.update();
     delay(10);
 }

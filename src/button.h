@@ -3,13 +3,15 @@
 // Button Definitions
 #define BUTTON_LONG_PRESS_MS 2000
 
+#ifndef BUTTON_H
+#define BUTTON_H
+
 /* Button States */
 enum ButtonState {
     IDLE,
     PRESSED,
     LONG
 };
-
 /**
  * Button Class
  * 
@@ -26,3 +28,5 @@ class Button {
         void begin();
         ButtonState update();
 };
+
+#endif // BUTTON_H
