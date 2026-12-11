@@ -21,7 +21,7 @@ IRSensor::IRSensor() :
  */
 void IRSensor::begin() {
     instance = this;
-    pinMode(SENSOR_PIN, INPUT);
+    pinMode(IR_PIN, INPUT);
     Serial.println("[IR Sensor] Setup Complete");
 }
 
@@ -52,17 +52,21 @@ void IRSensor::deactivate() { _active = false; }
  * @return true if IR Sensor is triggered
  */
 bool IRSensor::isTriggered() {
-    int state = digitalRead(SENSOR_PIN);
+    int state = digitalRead(IR_PIN);
     bool change = state != _lastState;
     // Handle Initialisation
     if (_lastState == -1) {
         _lastState = state;
-    } else if (state != _lastState) {
+        return false;
+    } 
+
+    // Otherwise check if sensor has been triggered
+    else if (state != _lastState) {
         Serial.println("[IR Sensor] Triggered!");
         _lastState = state;
     }
 
-    return change & state == HIGH;
+    return change & state == LOW;
 }
 
 /**

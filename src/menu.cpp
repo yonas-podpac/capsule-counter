@@ -9,6 +9,7 @@ Encoder e;
  * Function used to initialise the Menu variables.
  */
 Menu::Menu() : 
+    _state(MenuState::BOOT),
     display(d),
     knob(e),
     selectButton(SELECT_BUTTON_PIN, "Select") {}
@@ -29,11 +30,31 @@ void Menu::begin() {
 }
 
 /**
+ * Menu Command Function
+ * 
+ * Function used to send a command from the Controller.
+ * 
+ * @param cmd Controller Command
+ */
+void Menu::command(ControlCommand cmd) {
+    // Update Count where required
+    // TODO: create update count condition
+
+    // Update Motor Homed where required
+    // TODO: create update motor homed condition
+
+    // Update Error
+    if (cmd.error != "") { /* TODO: do something here */ }
+}
+
+/**
  * Menu Update Function
  * 
  * Function used to check user's screen selection.
+ * 
+ * @return Menu Update Result
  */
-void Menu::update() {
+MenuCommand Menu::update() {
     display.update();
     int32_t knobPos = knob.update();
     if (knobPos != 0) {
@@ -42,5 +63,5 @@ void Menu::update() {
 
     // // Check Select Button
     // ButtonState selectState = selectButton.update();
-    delay(10);
+    return _result;
 }

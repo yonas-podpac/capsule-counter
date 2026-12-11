@@ -41,16 +41,6 @@ void Settings::begin() {
         putHoldPosition(DEFAULT_HOLD_POS);
     }
 
-    // pref.remove(RELEASE_POS_KEY); // remove this line
-    // Handle Release Position
-    if (pref.isKey(RELEASE_POS_KEY)) {
-        // Extract release position from Preferences
-        _releasePos = pref.getLong(RELEASE_POS_KEY);
-    } else {
-        // Save default release position
-        putReleasePosition(DEFAULT_RELEASE_POS);
-    }
-
     // pref.remove(HOLD_TIME_KEY); // remove this line
     // Handle Hold Time
     if (pref.isKey(HOLD_TIME_KEY)) {
@@ -61,14 +51,14 @@ void Settings::begin() {
         putHoldTime(DEFAULT_HOLD_TIME);
     }
 
-    // pref.remove(MOTOR_PULSE_WIDTH_KEY); // remove this line
-    // Handle Motor Pulse Width
-    if (pref.isKey(MOTOR_PULSE_WIDTH_KEY)) {
-        // Extract motor pulse width from Preferences
-        _pulseWidth = pref.getInt(MOTOR_PULSE_WIDTH_KEY);
+    // pref.remove(RELEASE_POS_KEY); // remove this line
+    // Handle Release Position
+    if (pref.isKey(RELEASE_POS_KEY)) {
+        // Extract release position from Preferences
+        _releasePos = pref.getLong(RELEASE_POS_KEY);
     } else {
-        // Save default pulse width
-        putMotorPulseWidth(DEFAULT_MOTOR_PULSE_WIDTH);
+        // Save default release position
+        putReleasePosition(DEFAULT_RELEASE_POS);
     }
 
     // pref.remove(MOTOR_MAX_SPEED_KEY); // remove this line
@@ -90,28 +80,6 @@ void Settings::begin() {
         // Save default acceleration
         putMotorAcceleration(DEFAULT_MOTOR_ACCELERATION);
     }
-
-    // pref.remove(HALL_SENSITIVITY_KEY); // remove this line
-    // Handle Hall Sensor Sensitivity
-    if (pref.isKey(HALL_SENSITIVITY_KEY)) {
-        // Extract hall sensor sensitivity from Preferences
-        _hallSensitivity = pref.getInt(HALL_SENSITIVITY_KEY);
-    } else {
-        // Save default hall sensor sensitivity
-        putHallSensitivity(DEFAULT_HALL_SENSITIVITY);
-    }
-
-    // Handle Help Time
-    if (pref.isKey(HELP_TIME_KEY)) {
-        // Extract help time from Preferences
-        _helpTimeMs = pref.getULong(HELP_TIME_KEY);
-    } else {
-        // Save defualt help time
-        putHelpTime(DEFAULT_HELP_TIME);
-    }
-
-    // Handle Joystick Sensitivity
-    // TODO: handle joystick sensitivity
 }
 
 /**
@@ -188,25 +156,6 @@ long Settings::getHoldPosition() { return _holdPos; }
 void Settings::putHoldPosition(long pos) { pref.putLong(HOLD_POS_KEY, pos); }
 
 /**
- * Settings Get Release Position Function
- * 
- * Used to get the release-position for the stepper motor.
- * 
- * @return release-position (steps)
- */
-long Settings::getReleasePosition() { return _releasePos; }
-
-/**
- * Settings Put Release Position Function
- * 
- * Used to save the release-postition for the stepper motor
- * in the preferences.
- * 
- * @param pos new release-position (steps)
- */
-void Settings::putReleasePosition(long pos) { pref.putLong(RELEASE_POS_KEY, pos); }
-
-/**
  * Settings Get Hold Time Function
  * 
  * Used to get the hold-time for the stepper motor.
@@ -232,23 +181,23 @@ void Settings::putHoldTime(unsigned long time) {
 }
 
 /**
- * Settings Get Motor Pulse Width Function
+ * Settings Get Release Position Function
  * 
- * Used to get the pulse-width for the stepper motor.
+ * Used to get the release-position for the stepper motor.
  * 
- * @return motor pulse-width
+ * @return release-position (steps)
  */
-int Settings::getMotorPulseWidth() { return _pulseWidth; }
+long Settings::getReleasePosition() { return _releasePos; }
 
 /**
- * Settings Put Motor Pulse Width Function
+ * Settings Put Release Position Function
  * 
- * Used to save the pulse-width for the stepper motor
+ * Used to save the release-postition for the stepper motor
  * in the preferences.
  * 
- * @param pw motor pulse-width
+ * @param pos new release-position (steps)
  */
-void Settings::putMotorPulseWidth(int pw) { pref.putInt(MOTOR_PULSE_WIDTH_KEY, pw); }
+void Settings::putReleasePosition(long pos) { pref.putLong(RELEASE_POS_KEY, pos); }
 
 /**
  * Settings Get Motor Max Speed Function
@@ -289,56 +238,6 @@ float Settings::getMotorAcceleration() { return _acceleration; }
 void Settings::putMotorAcceleration(float a) { pref.putFloat(MOTOR_ACCELERATION_KEY, a); }
 
 /**
- * Settings Get Hall Sensitivity Function
- * 
- * Used to get the hall sensor's sensitivity.
- * 
- * @return hall sensor sensitivity
- */
-int Settings::getHallSensitivity() { return _hallSensitivity; }
-
-/**
- * Settings Put Hall Sensitivity Function
- * 
- * Used to save the sensitivity of the hall sensor in the 
- * preferences.
- * 
- * @param s hall sensor sensitivity
- */
-void Settings::putHallSensitivity(int s) {
-    if (s > 0 || s <= 4095) {
-        pref.putInt(HALL_SENSITIVITY_KEY, s);
-    } else {
-        // Serial.println("ERROR: Hall Sensor sensitivity outside of range of 0 and 4095!");
-    }
-}
-
-/**
- * Settings Get Help Time Function
- * 
- * Used to get the help-message time for the display.
- * 
- * @return help time (milliseconds)
- */
-unsigned long Settings::getHelpTime() { return _helpTimeMs; }
-
-/**
- * Settings Put Help Time Function
- * 
- * Used to save the help-message time for the display in the
- * preferences.
- * 
- * @param time new help-time (milliseconds)
- */
-void Settings::putHelpTime(unsigned long time) {
-    // Ensure help-time is longer than 1 second
-    if (time >= 1000) {
-        pref.putULong(HELP_TIME_KEY, time);
-        _helpTimeMs = time;
-    }
-}
-
-/**
  * Settings Factory Reset Function
  * 
  * Used to save default values for each setting value in the
@@ -357,13 +256,10 @@ void Settings::factoryReset() {
     // Save Default Values
     putBulkOptions(_bulkOptions);
     putHoldPosition(DEFAULT_HOLD_POS);
-    putReleasePosition(DEFAULT_RELEASE_POS);
     putHoldTime(DEFAULT_HOLD_TIME);
-    putMotorPulseWidth(DEFAULT_MOTOR_PULSE_WIDTH);
+    putReleasePosition(DEFAULT_RELEASE_POS);
     putMotorMaxSpeed(DEFAULT_MOTOR_MAX_SPEED);
     putMotorAcceleration(DEFAULT_MOTOR_ACCELERATION);
-    putHallSensitivity(DEFAULT_HALL_SENSITIVITY);
-    putHelpTime(DEFAULT_HELP_TIME);
 }
 
 /**

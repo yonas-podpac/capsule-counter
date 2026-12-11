@@ -6,18 +6,26 @@
 // Menu Definitions
 #define SELECT_BUTTON_PIN 26
 
+/* Menu States */
+enum class MenuState {
+    BOOT
+};
+
 /**
  * Menu Class
  * 
- * Class object used to manage the screen using the joystick,
+ * Class object used to manage the display using the encoder.
  */
 class Menu {
     private:
+        MenuState _state;
+        MenuCommand _result;
         Display display;
         Encoder knob;
         Button selectButton;
     public:
         Menu();
         void begin();
-        void update();
+        void command(ControlCommand);
+        MenuCommand update();
 };

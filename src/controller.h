@@ -1,16 +1,22 @@
 #include "config.h"
 #include "button.h"
+#include "ir-sensor.h"
 #include "motor.h"
+#include "prox-sensor.h"
 
 // Controller Definitions
+#define POWER_SIGNAL_PIN 35
 #define START_BUTTON_PIN 32
 #define STOP_BUTTON_PIN 33
 #define RESET_BUTTON_PIN 25
 #define E_STOP_STATUS_PIN 13
 #define GREEN_LAMP_PIN 27
 #define AMBER_LAMP_PIN 14
-#define IR_PIN 23
-#define PROX_PIN 22
+
+/* Controller States */
+enum class ControlState {
+    BOOT
+};
 
 /**
  * Controller Class
@@ -19,14 +25,19 @@
  */
 class Controller {
     private:
+        ControlState _state;
+        ControlCommand _result;
         Button startButton;
         Button stopButton;
         Button resetButton;
+        IRSensor ir;
         Motor motor;
+        ProximitySensor prox;
         bool motorForwards;
         bool motorBackwards;
     public:
         Controller();
         void begin();
-        bool update();
+        void command(MenuCommand);
+        ControlCommand update();
 };

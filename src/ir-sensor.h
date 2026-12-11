@@ -1,7 +1,7 @@
 #include "config.h"
 
 // IR Sensor Defintions
-#define SENSOR_PIN 35               // Sensor Input Pin
+#define IR_PIN 35                   // Sensor Input Pin
 #define SENSOR_INTERVAL_US 500      // Trigger Interval
 
 /**
